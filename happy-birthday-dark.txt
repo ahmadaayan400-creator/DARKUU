@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, DARK</title>
+<meta name="claude:search" content="An interactive birthday surprise for a brother called DARK, in black, purple and gold. It has fireworks, a cake with candles, funny brother quotes, a letter, a memory gallery and a secret message.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08050f;--ink:#f6f0ff;--gold:#ffcb47;--vio:#9d4dff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);text-align:center;line-height:1.6;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:64px 20px;background:radial-gradient(ellipse at 50% 0,#3a136b88,transparent 65%)}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;line-height:1}
+h1{font-size:clamp(3.6rem,15vw,9rem);background:linear-gradient(100deg,var(--gold),#fff4cc,var(--vio),var(--gold));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite,slam 1s cubic-bezier(.2,1.5,.4,1);filter:drop-shadow(0 0 22px #9d4dffaa)}
+h2{font-size:clamp(2.2rem,8vw,3.6rem);color:var(--gold)}
+@keyframes shine{to{background-position:300%}}
+@keyframes slam{from{scale:2.5;opacity:0}}
+p{max-width:34rem}
+.card{width:min(600px,100%);padding:28px 24px;border-radius:20px;border:1px solid #ffcb4766;background:#ffffff0d;box-shadow:0 0 40px #9d4dff44}
+button{font:700 1rem Manrope,system-ui,sans-serif;background:linear-gradient(120deg,var(--gold),#ffe9a3);color:#1a0b2e;border:0;border-radius:99px;padding:14px 28px;cursor:pointer;box-shadow:0 0 24px #ffcb4777;transition:.25s}
+button:hover{transform:translateY(-3px) scale(1.04)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.cake{width:240px;display:flex;flex-direction:column;align-items:center;background:none;box-shadow:none;padding:30px 0 0;border-radius:0}
+.candles{display:flex;gap:30px}
+.candles i{width:9px;height:40px;background:var(--gold);position:relative;border-radius:3px}
+.candles i::after{content:"";position:absolute;left:-3px;top:-22px;width:15px;height:21px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff,var(--gold) 50%,#ff6a3d);box-shadow:0 0 22px 9px #ffb34788;animation:fl .3s infinite alternate}
+@keyframes fl{to{transform:scaleY(1.2) rotate(5deg)}}
+.out i::after{display:none}
+.t{display:block;height:70px;border-radius:12px;border-top:14px solid var(--gold);background:linear-gradient(#5b21b6,#2a0d52)}
+.memories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;width:min(800px,100%)}
+figure{border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#150a26;transition:.35s}
+figure:hover{transform:scale(1.06) rotate(-2deg);box-shadow:0 0 30px var(--vio)}
+.ph{aspect-ratio:1;display:grid;place-items:center;font-size:3.6rem;background:linear-gradient(140deg,#4c1d95,#0d0719) center/cover}
+figcaption{padding:8px;font-size:.9rem}
+#secret{animation:slam .7s}
+[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section>
+ <h1>HAPPY BIRTHDAY DARK 🎂</h1>
+ <p>Not just my brother, but my forever partner in crime! ❤️</p>
+ <button id="start">Start the celebration 🔥</button>
+</section>
+
+<section>
+ <h2>Make a wish, bro</h2>
+ <button class="cake" id="cake" aria-label="Blow out the candles">
+  <span class="candles"><i></i><i></i><i></i></span><span class="t" style="width:150px"></span><span class="t" style="width:240px;height:84px"></span>
+ </button>
+ <p id="wish" aria-live="polite">Tap the cake to blow out the candles.</p>
+</section>
+
+<section>
+ <h2>The brother code</h2>
+ <div class="card" aria-live="polite"><p id="quote">Brothers: born to annoy each other, legally required to have each other's back.</p></div>
+ <button id="next">Another truth 😂</button>
+</section>
+
+<section>
+ <h2>From me to you</h2>
+ <div class="card">
+  <p>DARK,</p><br>
+  <p>We fight over the smallest things and act like we don't care. But you're the first person I'd want beside me when things go wrong, and when they go right.</p><br>
+  <p>Thank you for the laughs, the secrets and for always being my brother. I may never say this to your face, so read it twice: I'm proud of you, and I love you.</p><br>
+  <p>Happy Birthday, partner. ❤️</p>
+ </div>
+</section>
+
+<section>
+ <h2>Our memories</h2>
+ <div class="memories" id="memories"></div>
+</section>
+
+<section>
+ <h2>Classified file 🤫</h2>
+ <button id="open">Reveal the surprise 🎁</button>
+ <div class="card" id="secret" hidden>No matter how old we get or how far we go, you'll never have to face anything alone. I've got you, DARK. Always. 🤜🤛<br><br>(The party is still on you.)</div>
+</section>
+
+<section id="end">
+ <h1 style="font-size:clamp(2.8rem,10vw,6rem)">Lucky to have a brother like you, DARK! ❤️</h1>
+ <button id="again">More fireworks 🎆</button>
+</section>
+
+<script>
+// ADD YOUR PHOTOS: put an image link or data: URI in src
+const photos=[{src:"",icon:"👶",text:"Where the chaos began"},{src:"",icon:"🥊",text:"World War: TV remote"},{src:"",icon:"🍕",text:"The last slice incident"},{src:"",icon:"😎",text:"Partners in crime"}];
+const quotes=["I'd take a bullet for you. A small one. Maybe a water gun.","Your secrets are safe with me. My price is very reasonable.","We don't need therapy. We have insults.","Happy birthday to the second coolest person in the family.","You're older today. Wiser is still loading...","I smile because you're my brother. I laugh because you can't undo it."];
+const $=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a);
+const cv=$('#fx'),cx=cv.getContext('2d');let bits=[],on=false,q=0;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const x=rnd(.1,.9)*cv.width,y=rnd(.1,.55)*cv.height,c=['#ffcb47','#9d4dff','#ff5fa2','#fff'][rnd(0,4)|0];for(let i=0;i<80;i++){const a=rnd(0,6.3),v=rnd(1,7);bits.push({x,y,c,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(45,90)})}if(!on){on=true;draw()}}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(p=>p.l-->0);for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.08;cx.globalAlpha=Math.min(1,p.l/35);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill()}if(bits.length)requestAnimationFrame(draw);else on=false}
+const show=(n=7)=>{for(let i=0;i<n;i++)setTimeout(burst,i*350)};
+photos.forEach(p=>{const f=document.createElement('figure');f.innerHTML=`<div class="ph">${p.src?'':p.icon}</div><figcaption>${p.text}</figcaption>`;if(p.src)f.firstChild.style.backgroundImage=`url("${p.src}")`;$('#memories').append(f)});
+$('#start').onclick=()=>{show(10);$('#cake').scrollIntoView({block:'center'})};
+$('#cake').onclick=()=>{const out=$('#cake').classList.toggle('out');$('#wish').textContent=out?'Wish locked in 🔒 Tap again to relight.':'Tap the cake to blow out the candles.';if(out)show()};
+$('#next').onclick=()=>{$('#quote').textContent=quotes[q++%quotes.length]};
+$('#open').onclick=()=>{$('#secret').hidden=false;show()};
+$('#again').onclick=()=>show(10);
+new IntersectionObserver(([e])=>{if(e.isIntersecting)show(5)},{threshold:.5}).observe($('#end'));
+show(4);
+</script>
+</body>
+</html>
